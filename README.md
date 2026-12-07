@@ -2,7 +2,7 @@
 
 This independent portfolio project examines two years of published aggregate complaints and feedback data from Central Adelaide Local Health Network (CALHN). It asks which comparisons the workbook supports and which need more context.
 
-[View the one-page results (PDF)](CALHN_Data_Governance.pdf) · [Download the Power BI report](CALHN_Data_Governance.pbix)
+[View the results (PDF)](CALHN_Data_Governance.pdf) · [Download the Power BI report](CALHN_Data_Governance.pbix) · [Download the subcategory comparison (CSV)](subcategory_comparison.csv)
 
 ## Findings
 
@@ -21,6 +21,8 @@ This independent portfolio project examines two years of published aggregate com
 - **One feedback total needs clarification.** In 2022–23, adding the published positive and negative feedback counts gives 3,367, while the published total is 3,577. The workbook and annual report both show those values. The available figures leave a difference of 210 without explaining it. Keep the published figures and flag the difference before calculating a positive or negative share of all feedback.
 - **These are aggregate counts.** The workbook supports comparisons of reported counts for subcategories with numeric values in both years. It does not provide activity denominators or individual records, so changes in counts cannot establish changes in complaint rates or service quality.
 
+Nine of the 16 subcategories reported numeric counts in both years. Communication quality rose from 402 to 576 reported complaints, the largest absolute increase among those nine. The CSV retains all 16 subcategories and leaves the change blank where the source did not provide both counts.
+
 ## Reproduce the checks
 
 ```sh
@@ -32,9 +34,9 @@ The script reads the workbook included in this repository. It separates the comp
 
 ## Dashboard
 
-The opening Power BI page shows the annual reconciliation side by side. It is a fixed summary generated from the workbook. The second page retains the interactive complaint distribution by category and year. The PDF provides a one-page copy of the reconciliation for readers without Power BI Desktop.
+The opening Power BI page shows the annual reconciliation side by side. The second page shows the interactive complaint distribution by category and year. The third page ranks comparable subcategories by change in reported counts. The PDF includes the reconciliation and ranked comparison.
 
-To rebuild the summary page and PDF from the bundled two-year workbook, install `openpyxl` and `reportlab`, then run `python build_report.py`. This updates the summary and PDF. The interactive detail page uses the original embedded complaint-count model.
+To rebuild the Power BI summary pages, PDF and CSV from the bundled workbook, install `openpyxl` and `reportlab`, then run `python build_report.py`. The interactive detail page uses the original embedded complaint-count model.
 
 ### Earlier analysis
 
